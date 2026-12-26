@@ -1,0 +1,160 @@
+/* Component bench stage (markup from tlx-views.ts); .dark and .compact are toggled by the chips */
+.stage {
+  --s-bg: #fff;
+  --s-line: #e4def5;
+  --s-ink: #141236;
+  --row: 13px;
+  height: 302px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 2px solid var(--s-line);
+  background: var(--s-bg);
+  color: var(--s-ink);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.stage.dark {
+  --s-bg: #1d1853;
+  --s-line: #3a3380;
+  --s-ink: #fff6ea;
+}
+
+.stage.compact {
+  --row: 6px;
+  font-size: 14px;
+}
+
+/* Table view */
+.stage table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.stage th,
+.stage td {
+  text-align: left;
+  padding: var(--row) 14px;
+  border-bottom: 1px solid var(--s-line);
+  transition: padding 0.3s;
+}
+
+.stage th {
+  font-weight: 700;
+  background: rgba(122, 108, 240, 0.16);
+}
+
+/* Tab panel view */
+.tabset {
+  display: flex;
+  border-bottom: 2px solid var(--s-line);
+}
+
+.tabset button {
+  flex: 1;
+  min-height: 46px;
+  border: 0;
+  background: transparent;
+  font-weight: 700;
+  border-bottom: 4px solid transparent;
+}
+
+.tabset button[aria-selected="true"] {
+  border-color: var(--sunset);
+}
+
+.pane {
+  padding: var(--row) 16px;
+}
+
+.skel {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--s-line);
+  margin: 14px 0;
+}
+
+/* App frame view */
+.frame {
+  display: grid;
+  height: 100%;
+  grid-template: 44px 1fr / 112px 1fr;
+}
+
+.frame header {
+  grid-column: 1 / -1;
+  padding: 8px 14px;
+  background: var(--violet);
+  color: #fff;
+  font-weight: 700;
+}
+
+.frame aside {
+  border-right: 2px solid var(--s-line);
+  padding: var(--row) 12px;
+  font-weight: 600;
+}
+
+.frame aside div {
+  padding: calc(var(--row) / 2) 0;
+}
+
+/* Release gates */
+.gates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 12px;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.gates li::before {
+  content: "";
+  box-sizing: content-box; /* the border sits outside the 12px dot */
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 7px;
+  border-radius: 50%;
+  border: 2px solid #a9a2cc;
+}
+
+.gates li.ok::before {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.gates li.run::before {
+  border-color: var(--violet);
+  background: var(--gold);
+}
+
+/* One dot per commit */
+.commits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 16px;
+  max-width: 430px;
+}
+
+.commits i {
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: rgba(20, 18, 54, 0.18);
+}
+
+.commits i.on {
+  background: var(--violet);
+}
+
+@media (max-width: 900px) {
+  .stage th,
+  .stage td {
+    padding-inline: 9px;
+  }
+}

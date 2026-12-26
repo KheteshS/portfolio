@@ -1,0 +1,130 @@
+/* Desk and the certificates lying on it; --r (in the markup) is each paper's tilt */
+.desk {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 1.25fr 1fr 0.9fr;
+  align-items: center;
+  gap: 24px;
+  margin-top: 104px;
+  padding: 48px 34px 56px;
+  background: #4b2a63;
+  border-radius: 18px;
+  border-bottom: 18px solid #32184a;
+  color: var(--ink);
+}
+
+.paper {
+  position: relative;
+  background: var(--cream);
+  padding: 24px 20px 60px;
+  box-shadow: 0 18px 26px -14px #000;
+  rotate: var(--r);
+}
+
+.paper h3 {
+  font-size: 25px;
+}
+
+.paper p {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.paper.react {
+  border: 10px double var(--violet);
+  min-height: 270px;
+}
+
+.paper.arch {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px) 0 0 / 22px 22px,
+    #3f34a8;
+  color: var(--cream);
+  min-height: 330px;
+}
+
+.paper.css {
+  background: #ffd9c6;
+  min-height: 240px;
+  border-top: 22px solid var(--sunset);
+}
+
+.paper.azure {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 6px dashed var(--ink);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 18px 14px 30px;
+}
+
+/* "Earned" stamps */
+.stamp {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  padding: 3px 12px;
+  border: 3px solid currentColor;
+  border-radius: 8px;
+  font: 800 20px var(--display);
+  color: var(--red);
+  rotate: -9deg;
+}
+
+.arch .stamp {
+  color: var(--gold);
+}
+
+.azure .stamp {
+  right: 50%;
+  translate: 50% 0;
+  bottom: 14px;
+  font-size: 17px;
+}
+
+/* Props */
+.mug {
+  position: absolute;
+  right: 40px;
+  top: -50px;
+  width: 64px;
+  overflow: visible;
+}
+
+.lamp {
+  position: absolute;
+  left: 30px;
+  top: -84px;
+  width: 90px;
+}
+
+@media (max-width: 900px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 36px 22px 40px;
+    gap: 26px;
+  }
+
+  .paper.react,
+  .paper.arch,
+  .paper.css {
+    min-height: 0;
+  }
+
+  .paper.azure {
+    width: 230px;
+    justify-self: center;
+  }
+
+  .mug {
+    right: 14px;
+  }
+
+  .lamp {
+    display: none;
+  }
+}

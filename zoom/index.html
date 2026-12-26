@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{profile.name}}: zoom out from one button</title>
+<meta name="description" content="Zoom out from a single button to a component library, three projects and the full-stack developer behind them.">
+<meta name="theme-color" content="#052a2e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{profile.name}}: zoom out from one button">
+<meta property="og:description" content="It starts with one button. It gets out of hand.">
+<link rel="icon" href="/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/stories/zoom/styles.css">
+</head>
+<body>
+<a class="skip" href="#finale" id="skip">Skip to contact</a>
+<main id="stage">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <header class="top"><span>{{profile.name}}</span><span id="scale" aria-hidden="true">Zoom out 1×</span></header>
+
+  <section class="scene" id="zoom" aria-label="Zooming out from one button to a developer">
+    <div class="caps">
+      <div class="cap on"><h1>It started with one button.</h1><p>It was very proud of itself.</p></div>
+      <div class="cap"><h2>Then it wanted friends.</h2><p>Tables, tabs, app frames. {{impact.components}} components, all documented, because someone had to.</p></div>
+      <div class="cap"><h2>Then they wanted an app.</h2><p>And it had to open in {{impact.loadAfterSeconds}} seconds, not {{impact.loadBeforeSeconds}}. Buttons are very impatient.</p></div>
+      <div class="cap"><h2>Then {{impact.platforms}} platforms wanted it.</h2><p>Nobody asked the button how it felt about this.</p></div>
+      <div class="cap"><h2>Behind all of it, one developer.</h2><p>{{profile.fullName}}, full-stack, {{profile.city}}. Gets unreasonably annoyed when things are slow, broken or inconsistent.</p></div>
+    </div>
+    <div class="level"><button type="button" class="content btn-hero" id="poke">Save changes</button></div>
+    <div class="level" aria-hidden="true"><div class="content form"><div class="field">Name of the thing</div><div class="field">Why it matters</div><div class="row"><span class="tag">Table</span><span class="tag">Tabs</span><span class="tag">App frame</span><div class="slot mini">Save changes</div></div></div></div>
+    <div class="level" aria-hidden="true"><div class="content app"><div class="side"><span>Overview</span><span>Parts</span><span>Reports</span><span>Settings</span></div><div class="main"><div class="table"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="slot slotcard"><i></i><i style="width:70%"></i><div class="mini">Save changes</div></div></div></div></div>
+    <div class="level" aria-hidden="true"><div class="content fleet" id="fleet"></div></div>
+    <div class="level" aria-hidden="true"><div class="content universe" id="universe"><div class="me">one annoyed developer</div></div></div>
+    <p class="hint" id="hint">Scroll to zoom out</p>
+  </section>
+
+  <section class="scene" id="space" aria-label="His universe of projects">
+    <div class="caps"><div class="cap"><h2>Zoom past him and it’s a whole universe.</h2><p>Three planets, each with its own weather. Keep scrolling and we’ll land.</p></div></div>
+    <div id="world" aria-hidden="true">
+      <svg id="orbits"><circle/><circle/><circle/></svg>
+      <div id="sun">one annoyed developer</div>
+      <div class="globe" style="background:var(--mint)"><svg viewBox="0 0 100 100" id="ring"><g fill="#0d444b"><rect x="22" y="26" width="56" height="9" rx="3"/><rect x="22" y="40" width="25" height="34" rx="4"/><rect x="51" y="40" width="27" height="15" rx="4"/><rect x="51" y="59" width="27" height="15" rx="4"/></g></svg></div>
+      <div class="globe" style="background:var(--coral)"><svg viewBox="0 0 100 100"><path d="M28 36L52 26L74 45L58 70L32 66L28 36L58 70M52 26L32 66" fill="none" stroke="#062024" stroke-width="2"/><g fill="#062024"><circle cx="28" cy="36" r="6"/><circle cx="52" cy="26" r="5"/><circle cx="74" cy="45" r="7"/><circle cx="58" cy="70" r="6"/><circle cx="32" cy="66" r="5"/></g></svg></div>
+      <div class="globe" style="background:var(--mist)"><svg viewBox="0 0 100 100"><path d="M36 28l34 30H54l10 20-9 4-9-20-10 10z" fill="#062024"/><path d="M16 56l7 7 12-13M62 30l6 6 11-12" fill="none" stroke="#ff7a6b" stroke-width="5"/></svg></div>
+      <div class="label">TLX</div><div class="label">{{projects.repolens.name}}</div><div class="label">{{projects.automata.name}}</div><div class="label">him</div>
+    </div>
+  </section>
+
+  <section class="scene planet" id="tlx" aria-label="{{projects.tlx.name}}"><div class="inner">
+    <div class="copy">
+      <h2>Planet TLX, where buttons come from.</h2>
+      <p>An internal component library in Angular and Storybook: tables, app frames, tab panels. It ships through Azure Pipelines and semantic-release, and nothing gets out without passing SonarQube and Black Duck.</p>
+      <p class="fact">I’m its top contributor: {{projects.tlx.commits.mine}} of {{projects.tlx.commits.total}} commits.</p>
+      <p class="joke">Forecast: scattered feature requests, heavy towards the end of the quarter.</p>
+    </div>
+    <div class="diagram">
+      <div class="commits" id="commits" role="img" aria-label="{{projects.tlx.commits.mine}} of {{projects.tlx.commits.total}} commits highlighted"></div>
+      <svg viewBox="0 0 520 70" id="pipe" role="img" aria-label="A commit passes SonarQube, then Black Duck, then becomes a release"><path d="M50 22H470" stroke="#062024" stroke-width="3"/><g class="gates" fill="#eef8f5" stroke="#062024" stroke-width="3"><circle cx="50" cy="22" r="13"/><circle cx="190" cy="22" r="13"/><circle cx="330" cy="22" r="13"/><circle cx="470" cy="22" r="13"/></g><circle class="packet" cx="50" cy="22" r="7" fill="#ff7a6b"/><text x="50" y="62">commit</text><text x="190" y="62">SonarQube</text><text x="330" y="62">Black Duck</text><text x="470" y="62">release</text></svg>
+      <div>
+        <div class="sketch" aria-hidden="true"><div class="tabs"><span class="on">Rockets</span><span>Snacks</span><span>Excuses</span></div><table><tbody id="rows"></tbody></table></div>
+        <small>A concept sketch with made-up data.</small>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="scene planet" id="repo" aria-label="{{projects.repolens.name}}"><div class="inner">
+    <div class="copy">
+      <h2>Planet {{projects.repolens.name}}, for inherited code.</h2>
+      <p>Point it at a GitHub repository. A six-stage asynchronous pipeline reads it, draws dependency and call graphs, and a Gemini chat streams answers over WebSocket.</p>
+      <p>Next.js, Express, BullMQ on Redis, Gemini and Turborepo.</p>
+      <p class="fact">Tests passing: {{projects.repolens.tests.backendPassed}} of {{projects.repolens.tests.backendTotal}} backend, {{projects.repolens.tests.e2ePassed}} of {{projects.repolens.tests.e2eTotal}} end-to-end.</p>
+      <p class="joke">The other two are “thinking about it”.</p>
+      <p><a href="{{links.repolens}}">{{projects.repolens.name}} on GitHub</a></p>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 520 270" id="graph" role="img" aria-label="A job moves through six stages and a dependency graph grows underneath">
+        <path d="M30 20H490" stroke="#062024" stroke-width="3"/>
+        <g class="gates" fill="#ff7a6b" stroke="#062024" stroke-width="3"><circle cx="30" cy="20" r="11"/><circle cx="122" cy="20" r="11"/><circle cx="214" cy="20" r="11"/><circle cx="306" cy="20" r="11"/><circle cx="398" cy="20" r="11"/><circle cx="490" cy="20" r="11"/></g>
+        <circle class="packet" cx="30" cy="20" r="6" fill="#eef8f5"/>
+        <g class="edges" fill="none" stroke="#062024" stroke-width="2.5"></g>
+        <g class="nodes"></g>
+      </svg>
+      <div class="chat"><p>What calls this function?</p><p id="answer">Three places. One is in a file called utils-final-2.</p></div>
+    </div>
+  </div></section>
+
+  <section class="scene planet" id="auto" aria-label="{{projects.automata.name}}"><div class="inner">
+    <div class="copy">
+      <h2>Planet {{projects.automata.name}}, where software tests software.</h2>
+      <p>An enterprise QA platform driven by OpenAI models: Angular 19, Python with FastAPI, Playwright and Azure DevOps. Vision-based self-healing finds what moved, and a human steps in for logins and MFA.</p>
+      <p class="fact">My part: improvements to its agents, and building its complete API-testing feature.</p>
+      <p class="joke">Robots still can’t read your one-time code. Humanity stays employed.</p>
+    </div>
+    <div class="diagram" aria-hidden="true">
+      <div>
+        <div class="browser"><div class="screen">
+          <div class="mini" id="target">Place order</div>
+          <div id="vision"></div>
+          <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2l16 12h-7l4 8-4 2-4-9-5 5z" fill="#062024" stroke="#fff" stroke-width="1.5"/></svg>
+          <div id="mfa">One-time code needed. Waiting for a human.<span><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div id="api"><div><span>GET /orders</span><b>200</b></div><div><span>POST /orders</span><b>201</b></div><div><span>DELETE /orders/42</span><b>204</b></div></div>
+        </div></div>
+        <p id="status">Running a test</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="scene" id="skills" aria-label="Skills, drawn as constellations">
+    <svg id="lines" aria-hidden="true"></svg>
+    <div class="caps">
+      <div class="cap"><h2>The Cursor.</h2><p>Interfaces. Angular and React under one sky, behaving themselves.</p></div>
+      <div class="cap"><h2>The Database.</h2><p>Servers and data. Where the truth is kept, along with a column called “temp2”.</p></div>
+      <div class="cap"><h2>The Chatterbox.</h2><p>AI. I write specs and prompts, and build with Claude Code and GitHub Copilot.</p></div>
+      <div class="cap"><h2>The Rocket.</h2><p>Delivery and quality. Nothing launches until the checks are green.</p></div>
+      <div class="cap"><h2>Four constellations, one sky.</h2><p>Today’s horoscope: you will soon need a developer.</p></div>
+    </div>
+    <div class="constellation" data-colour="#7df2c6" data-shape="0 1 2 3 4 5 6 7 0" data-stars="48,29 82,55 56,60 72,86 48,100 36,66 14,80 14,0"><h3 class="cname">The Cursor</h3><ul>{{#each skills.frontend.items}}<li>{{this}}</li>{{/each}}</ul></div>
+    <div class="constellation" data-colour="#ffd166" data-shape="0 1 2 3 0;3 4 5 6 1" data-stars="50,0 88,16 50,32 12,16 12,82 50,98 88,82"><h3 class="cname">The Database</h3><ul>{{#each skills.backend.items}}<li>{{this}}</li>{{/each}}</ul></div>
+    <div class="constellation" data-colour="#ff7a6b" data-shape="0 1 2 3 4 5 6 7 0" data-stars="14,4 55,0 86,20 83,54 62,68 22,100 30,70 14,44" data-lowercase="2 3 4"><h3 class="cname">The Chatterbox</h3><ul>{{#each skills.ai.items}}<li>{{this}}</li>{{/each}}</ul></div>
+    <div class="constellation" data-colour="#eef8f5" data-shape="0 1 2 3 4 5 6 7 8 9 0" data-stars="50,0 72,17 72,50 90,80 63,73 50,100 37,73 10,80 28,50 28,17"><h3 class="cname">The Rocket</h3><ul>{{#each skills.delivery.items}}<li>{{this}}</li>{{/each}}</ul></div>
+  </section>
+
+  <section class="scene" id="years" aria-label="The journey, rewound along a ruler">
+    <canvas id="ruler" aria-hidden="true"></canvas>
+    <article class="stop" data-m="99" data-span="26" data-as="Review this"><div><p class="lead">Inside him there’s a ruler. Let’s rewind it.</p><p class="when">{{journey.senior.periodWithTo}}</p><h2>{{journey.senior.title}}</h2></div><div><p>At {{profile.office}}. Apps using our library took {{impact.loadBefore}} to load the first time. I rebuilt the app frame (bundle size, self-hosted fonts) and got that to {{impact.loadAfter}}. Also building {{projects.automata.name}}.</p><p class="award">{{awards.powerhouse.name}}, {{awards.powerhouse.date}}</p><p class="joke">Users noticed nothing, the highest praise software gets.</p></div></article>
+    <article class="stop" data-m="93" data-span="19" data-as="Approved, with comments"><div><p class="when">Same job, more humans</p><h2>Four teams and three mentees</h2></div><div><p>Led frontend delivery for {{impact.productTeams}} product teams: {{impact.featuresPerQuarter}} features a quarter, under {{impact.regressionRate}} regression, and review standards that cut production defects {{impact.defectsCut}}. Mentored {{impact.mentored}} engineers, taking ramp-up from {{impact.rampUpBefore}} to {{impact.rampUpAfter}}.</p><p class="joke">Also learned that “quick question” is a unit of time.</p></div></article>
+    <article class="stop" data-m="76" data-span="28" data-as="Publish library"><div><p class="when">{{journey.consultant.periodWithTo}}</p><h2>{{journey.consultant.title}}</h2></div><div><p>Built a shared component library adopted across {{impact.platforms}} platforms. Feature delivery time fell {{impact.deliveryTimeCut}}, {{impact.components}} components got documented and UI bugs dropped {{impact.uiBugsCut}}.</p><p class="award">{{awards.persistentPursuit.shortName}}, {{awards.persistentPursuit.date}}</p><p class="joke">All documented. Please, someone, read it.</p></div></article>
+    <article class="stop" data-m="68" data-span="15" data-as="Ship it"><div><p class="when">Still consulting, further back</p><h2>Pipelines and a robot pair</h2></div><div><p>Wrote decision records comparing React, Angular and Web Components. GitHub Actions with Lighthouse CI cut deployments from {{impact.deployMinutesBefore}} minutes to {{impact.deployMinutesAfter}}. Piloted GitHub Copilot with {{impact.copilotPilotSize}} engineers (boilerplate time down {{impact.boilerplateCut}}), later standardised org-wide.</p><p class="award">{{awards.risingStar.shortName}}, {{awards.risingStar.date}}</p><p class="joke">{{impact.deployMinutesSaved}} minutes a deploy, once spent staring at a progress bar.</p></div></article>
+    <article class="stop" data-m="58" data-span="13" data-as="Run query"><div><p class="when">{{journey.trainee.periodWithTo}}</p><h2>{{journey.trainee.title}}</h2></div><div><p>Node.js and PostgreSQL part-numbering modules, throughput up {{impact.throughputGain}}. Slow queries went from {{impact.queryBefore}} to {{impact.queryAfter}}, Jest coverage from {{impact.coverageBefore}} to {{impact.coverageAfter}}, and {{impact.criticalBugsFixed}} critical production bugs got fixed in the first {{impact.criticalBugsDays}} days.</p><p class="joke">Production gave me a very warm welcome.</p></div></article>
+    <article class="stop" data-m="51.5" data-span="9" data-as="git push"><div><p class="when">{{journey.intern.periodWithTo}}</p><h2>{{journey.intern.title}}</h2></div><div><p>Built Node.js REST features, and learned React, PostgreSQL and Git on the job.</p><p class="joke">Learned Git by doing. Then by undoing.</p></div></article>
+    <article class="stop" data-m="26" data-span="62" data-as="Submit assignment"><div><p class="when">{{journey.degree.startYear}} to {{journey.degree.endYear}}</p><h2>{{journey.degree.titleWithIn}}</h2></div><div><p>{{journey.degree.place}}. GPA {{journey.degree.gpa}} out of 10.</p><p class="joke">My college buttons had no hover states. Dark times.</p></div></article>
+    <div class="mini" id="avatar" aria-hidden="true">Review this</div>
+  </section>
+
+  <section class="scene" id="certs" aria-label="Certifications, one inside the next">
+    <h2 class="certhead">Certifications</h2>
+    <article class="frame" style="background:var(--mint)"><div><h3>{{certifications.azure.title}}</h3><p>{{certifications.azure.issuer}}, {{certifications.azure.date}}</p></div><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M52 100a32 32 0 0 1-4-64 44 44 0 0 1 84-8 30 30 0 0 1 36 30 22 22 0 0 1-14 42z" fill="#eef8f5" stroke="#062024" stroke-width="5" stroke-linejoin="round"/><g fill="#062024"><circle cx="84" cy="62" r="6"/><circle cx="122" cy="62" r="6"/></g><path d="M88 78q15 12 30 0" fill="none" stroke="#062024" stroke-width="5" stroke-linecap="round"/></svg><p>Now says “the cloud” with confidence.</p></article>
+    <article class="frame" style="background:var(--sun)"><div><h3>{{certifications.css.title}}</h3><p>{{certifications.css.issuer}}, {{certifications.css.date}}</p></div><p>Can centre a div. Most days.</p></article>
+    <article class="frame" style="background:var(--coral)"><div><h3>{{certifications.architecture.title}}</h3><p>{{certifications.architecture.issuer}}, {{certifications.architecture.date}}</p></div><p>Draws boxes and arrows, professionally.</p></article>
+    <article class="frame" style="background:var(--mist)"><div><h3>{{certifications.react.title}}</h3><p>{{certifications.react.issuer}}, {{certifications.react.date}}</p></div><p>Each certificate, a slightly bigger window.</p></article>
+  </section>
+
+  <section class="scene" id="finale" aria-label="Contact">
+    <div class="caps">
+      <div class="cap"><h2>And now, all the way back in.</h2><p>Every universe eventually comes down to one button.</p></div>
+      <div class="cap"><h2>This one actually does something.</h2><p>Send the bug, the idea, or the “tiny change” that isn’t.</p></div>
+    </div>
+    <div class="level"><a class="content btn-hero" href="{{links.email}}">Email me</a></div>
+    <div class="links">
+      <a href="{{links.email}}">{{profile.email}}</a>
+      <a href="{{links.resume}}">Résumé</a>
+      <a href="{{links.github}}">GitHub</a>
+      <a href="{{links.linkedin}}">LinkedIn</a>
+      <button type="button" id="again">Zoom out again</button>
+    </div>
+  </section>
+
+  <nav class="map" id="map" aria-label="Chapters"></nav>
+</main>
+<script type="module" src="/src/stories/zoom/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+/* Reduced motion (<html class="calm">): nothing pins or scrolls internally; everything is laid out in full. */
+.calm #story {
+  height: auto;
+  overflow: visible;
+}
+
+.calm .log {
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.calm .stage {
+  min-height: 720px;
+  align-self: start;
+}
+
+.calm .hint,
+.calm .typing {
+  display: none !important;
+}
+
+.calm #journey {
+  height: auto;
+}
+
+.calm .jlog {
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+  padding-top: 16px;
+}
+
+.calm .jleft {
+  justify-content: flex-start;
+  gap: 30px;
+}
+
+@media (max-width: 900px) {
+  .calm #story {
+    grid-template-rows: auto auto;
+  }
+
+  .calm .stage {
+    min-height: 620px;
+  }
+}

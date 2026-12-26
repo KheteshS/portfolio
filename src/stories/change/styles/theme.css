@@ -1,0 +1,50 @@
+/* Colours, fonts, focus rings and the bar across the top of the hero. */
+:root {
+  --pink: #ffdbe7;
+  --ink: #2b0d33;
+  --grape: #5b2be0;
+  --lime: #c9f95a;
+  --orange: #ff6b3d;
+  --white: #fff;
+  --display: "Anybody", sans-serif;
+  --body: "Figtree", system-ui, sans-serif;
+}
+
+body {
+  background: var(--pink);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 3px solid var(--grape);
+  outline-offset: 3px;
+}
+
+.plum :focus-visible,
+.grape :focus-visible {
+  outline-color: var(--lime);
+}
+
+.top {
+  position: absolute;
+  z-index: 5;
+  top: 24px;
+  left: clamp(18px, 4vw, 64px);
+  right: clamp(18px, 4vw, 64px);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.top div {
+  display: flex;
+  gap: 28px;
+}
+
+.top a {
+  text-underline-offset: 4px;
+}

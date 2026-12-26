@@ -1,0 +1,62 @@
+/* The journey: stops sliding past a canvas ruler. */
+#years {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+#ruler {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stop {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  top: clamp(68px, 17vh, 180px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 5vw, 80px);
+}
+
+.stop .when {
+  font: 800 clamp(18px, 2vw, 28px) var(--display);
+}
+
+.stop h2 {
+  font-size: clamp(27px, 3.6vw, 54px);
+  line-height: 1.08;
+  margin-top: 8px;
+}
+
+.stop .award {
+  margin-top: 14px;
+  display: inline-block;
+  background: var(--coral);
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.stop .joke {
+  margin-top: 14px;
+  font: 500 0.86em/1.55 var(--display);
+}
+
+.lead {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* The button, riding along the ruler. */
+#avatar {
+  position: absolute;
+  left: 50%;
+  min-width: 150px;
+  height: 42px;
+  padding: 0 18px;
+  font-size: 14px;
+  box-shadow: 0 5px 0 #2f9c7d;
+}

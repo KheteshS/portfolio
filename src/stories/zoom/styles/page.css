@@ -1,0 +1,220 @@
+/* Tokens (mirrored in ../palette.ts for the canvas and camera code) and page-wide type. */
+:root {
+  --deep: #052a2e;
+  --space: #03191c;
+  --teal: #0d444b;
+  --mint: #7df2c6;
+  --sun: #ffd166;
+  --mist: #eef8f5;
+  --ink: #062024;
+  --coral: #ff7a6b;
+  --line: #c9ded8;
+  --display: "Unbounded", sans-serif;
+  --body: "Figtree", system-ui, sans-serif;
+  --pad: clamp(18px, 5vw, 72px);
+}
+
+body {
+  background: var(--deep);
+  color: var(--mist);
+  font-family: var(--body);
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+button {
+  background: none;
+  border: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+ul {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.skip {
+  position: fixed;
+  z-index: 50;
+  left: 12px;
+  top: -80px;
+  background: var(--sun);
+  color: var(--ink);
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+/* The stage: one pinned screen with every chapter stacked inside it. */
+#stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--deep);
+}
+
+#stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+#zoom {
+  z-index: 1;
+  visibility: visible;
+}
+
+#space {
+  z-index: 2;
+}
+
+.planet {
+  z-index: 3;
+}
+
+#skills {
+  z-index: 4;
+}
+
+#years {
+  z-index: 5;
+}
+
+#finale {
+  z-index: 6;
+}
+
+#certs {
+  z-index: 7;
+}
+
+/* Header: name and zoom readout. */
+.top {
+  position: absolute;
+  z-index: 20;
+  top: 20px;
+  left: var(--pad);
+  right: var(--pad);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.top.flying span {
+  background: var(--space);
+  border-radius: 99px;
+  padding: 2px 10px;
+  margin: -2px -10px;
+}
+
+#scale {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Captions: one at a time, per scene. */
+.caps {
+  position: absolute;
+  z-index: 5;
+  left: var(--pad);
+  right: var(--pad);
+  top: clamp(68px, 10vh, 104px);
+  pointer-events: none;
+}
+
+.cap {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(1.14);
+  transform-origin: left top;
+  transition: opacity 0.3s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s;
+}
+
+.cap.on {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+.cap h1,
+.cap h2 {
+  font-size: clamp(29px, 4.4vw, 64px);
+  line-height: 1.06;
+  max-width: 20ch;
+}
+
+.cap p {
+  margin-top: 12px;
+  font-size: clamp(17px, 1.5vw, 21px);
+  max-width: 52ch;
+}
+
+/* Chapter bar along the bottom. */
+.map {
+  position: absolute;
+  z-index: 20;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 8px;
+  display: flex;
+  border-top: 2px solid;
+}
+
+.map button {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  position: relative;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.map button::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 8px;
+  background: currentColor;
+}
+
+.map button[aria-current=true] {
+  font-weight: 800;
+}
+
+.map button[aria-current=true]::before {
+  width: 12px;
+  height: 12px;
+  margin-left: -5px;
+  top: -7px;
+  border-radius: 50%;
+}

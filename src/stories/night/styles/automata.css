@@ -1,0 +1,84 @@
+/* API calls under test */
+.calls {
+  list-style: none;
+}
+
+.calls li {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid #e3ddf3;
+  font-weight: 600;
+}
+
+.calls code {
+  font: 600 15px ui-monospace, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.calls b {
+  min-width: 112px;
+  text-align: right;
+  color: #6f688f;
+}
+
+.calls b.ok {
+  color: var(--green);
+}
+
+.calls b.run {
+  color: var(--violet);
+}
+
+.method {
+  font-weight: 700;
+  font-size: 13px;
+  padding: 3px 0;
+  text-align: center;
+  border-radius: 6px;
+  background: #e8e4fb;
+}
+
+/* The human in the loop: hidden until a run needs one, green once approved */
+.human {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #ffe3b0;
+  font-weight: 700;
+}
+
+.human.idle {
+  visibility: hidden;
+}
+
+.human.done {
+  background: #d9f0e2;
+}
+
+.human.done .btn {
+  visibility: hidden;
+}
+
+.human .btn {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .calls li {
+    grid-template-columns: 62px minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .calls b {
+    min-width: 64px;
+  }
+}

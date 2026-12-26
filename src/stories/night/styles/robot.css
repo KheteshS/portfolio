@@ -1,0 +1,59 @@
+/* The companion: a small copy of the robot and its speech bubble in every chapter */
+.bot,
+.mini {
+  cursor: pointer;
+}
+
+.perch {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 104px;
+}
+
+.mini {
+  flex: none;
+  width: 84px;
+  filter: drop-shadow(0 12px 12px rgba(0, 0, 0, 0.3));
+}
+
+.quip {
+  position: relative;
+  max-width: 300px;
+  padding: 11px 16px;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.35;
+  box-shadow: 0 12px 30px -14px #000;
+}
+
+/* The bubble's tail */
+.quip::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 50%;
+  margin-top: -9px;
+  border: 9px solid transparent;
+  border-left: 0;
+  border-right-color: #fff;
+}
+
+@media (max-width: 900px) {
+  .mini {
+    width: 56px;
+  }
+
+  .perch {
+    min-height: 78px;
+    gap: 12px;
+  }
+
+  .quip {
+    font-size: 14px;
+    padding: 9px 13px;
+  }
+}

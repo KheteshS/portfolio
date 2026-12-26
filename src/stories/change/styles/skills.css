@@ -1,0 +1,73 @@
+/* Skills as a keyboard. Each row's --tone colours its pressed keys. */
+.composing {
+  margin: 34px 0 18px;
+  font: 900 clamp(30px, 4vw, 58px)/1.1 var(--display);
+  font-stretch: 85%;
+  min-height: 2.2em;
+}
+
+.composing strong {
+  display: inline-block;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--lime);
+}
+
+.keyboard {
+  display: grid;
+  gap: 22px;
+  padding: clamp(16px, 3vw, 34px);
+  border-radius: 34px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.krow {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.krow h3 {
+  font: 900 20px/1.2 var(--display);
+  padding-top: 11px;
+}
+
+.krow ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+}
+
+.krow li {
+  flex: 1 0 auto;
+  list-style: none;
+  text-align: center;
+  min-height: 48px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 0 6px 0 #9a7ba3;
+}
+
+.krow li.hit {
+  background: var(--tone);
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #9a7ba3;
+}
+
+.space {
+  justify-self: center;
+  width: min(520px, 100%);
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--pink);
+  color: var(--ink);
+  text-align: center;
+  font-weight: 700;
+  box-shadow: 0 6px 0 #9a7ba3;
+}

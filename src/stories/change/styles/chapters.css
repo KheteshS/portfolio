@@ -1,0 +1,70 @@
+/* The chat carries every later chapter: coloured bands, bubbles and big headlines. */
+.chapter {
+  position: relative;
+  padding: clamp(80px, 11vh, 130px) clamp(18px, 4vw, 64px);
+  overflow: clip;
+}
+
+.plum {
+  background: var(--ink);
+  color: #fff;
+}
+
+.grape {
+  background: var(--grape);
+  color: #fff;
+}
+
+.orange {
+  background: var(--orange);
+}
+
+.lime {
+  background: var(--lime);
+}
+
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.talk {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.talk .msg {
+  max-width: min(88%, 560px);
+}
+
+.grape .me,
+.plum .me {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.orange .me,
+.lime .me {
+  background: var(--ink);
+  color: #fff;
+}
+
+h2.msg,
+.talk h2.msg {
+  font: 900 clamp(34px, 4.6vw, 70px)/1.02 var(--display);
+  font-stretch: 85%;
+  max-width: min(100%, 17ch);
+  padding: 20px 30px 22px;
+  border-radius: 36px;
+  border-bottom-left-radius: 8px;
+}
+
+/* Typing dots that sit over a talk while its bubbles are still hidden. */
+.float {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+}

@@ -1,0 +1,117 @@
+/* Test score bars; --passed and --total are set in the markup */
+.score {
+  display: grid;
+  grid-template-columns: 110px 1fr 58px;
+  gap: 12px;
+  align-items: center;
+  margin-top: 10px;
+  max-width: 400px;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.score i {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: rgba(20, 18, 54, 0.16);
+  overflow: hidden;
+}
+
+.score i::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: calc(var(--passed) / var(--total) * 100%);
+  background: var(--green);
+}
+
+/* Dark variant of the demo card */
+.lens {
+  background: #17143f;
+  color: var(--cream);
+}
+
+.lens .note {
+  color: #bbb4e6;
+}
+
+.lens .chip {
+  border-color: #4b4398;
+}
+
+.lens .chip[aria-pressed="true"] {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--ink);
+}
+
+/* Pipeline, graph and chat */
+.pipe {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.pipe i {
+  height: 10px;
+  border-radius: 5px;
+  background: #35307a;
+  transition: background-color 0.25s;
+}
+
+.pipe i.on {
+  background: var(--gold);
+}
+
+.graph {
+  display: block;
+  width: 100%;
+  max-height: 230px;
+  margin: 8px 0;
+}
+
+.graph line {
+  stroke: #8b7cff;
+  stroke-width: 2.5;
+}
+
+.graph rect {
+  fill: var(--cream);
+}
+
+.graph text {
+  font: 700 17px var(--body);
+  fill: var(--ink);
+  text-anchor: middle;
+}
+
+.chat {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #2a2467;
+  min-height: 96px;
+}
+
+.answer {
+  margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+  .graph rect {
+    x: -56px;
+    y: -22px;
+    width: 112px;
+    height: 44px;
+  }
+
+  .graph text {
+    font-size: 20px;
+  }
+
+  .chat {
+    min-height: 136px;
+  }
+}

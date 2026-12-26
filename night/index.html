@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{profile.name}}: the night shift</title>
+<meta name="description" content="While Khetesh sleeps, an AI testing agent works. A day in the life of a full-stack developer and the tools he builds.">
+<meta name="theme-color" content="#141236">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{profile.name}}: the night shift">
+<meta property="og:description" content="He sleeps. The robots don’t.">
+<link rel="icon" href="/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/stories/night/styles.css">
+</head>
+<body>
+<!-- Backdrop: coloured and moved by the time of day (src/stories/night/sky.ts). -->
+<div class="sky" aria-hidden="true"></div>
+<div class="stars" id="stars" aria-hidden="true"></div>
+<div class="orb moon" id="moon" aria-hidden="true"></div>
+<div class="orb sun" id="sun" aria-hidden="true"></div>
+<svg class="hills" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120Q260 20 520 110T1060 90T1440 100V200H0Z" opacity=".35"/><path d="M0 160Q360 80 720 150T1440 140V200H0Z" opacity=".6"/></svg>
+
+<header class="hud">
+  <div class="daybar" aria-hidden="true"><i id="daydot"></i></div>
+  <a class="name" href="#night">{{profile.name}}</a>
+  <nav aria-label="Chapters"><a href="#commute">Commute</a><a href="#tlx">Projects</a><a href="#toolbox">Toolbox</a><a href="#desk">Certificates</a><a href="#contact">Contact</a></nav>
+  <div class="now"><span id="chapterName">Night shift</span><span class="clock" id="clock">18:00</span></div>
+</header>
+
+<main>
+<!-- data-from / data-to: the minutes of the day (from midnight of day one) each chapter covers. -->
+<section id="night" data-from="1080" data-to="1860" data-name="Night shift" aria-label="A night in the life of an AI test agent">
+  <div>
+    <h1 id="title" data-clear>He goes home. The robots don’t.</h1>
+    <p class="say" id="say" data-clear>{{projects.automata.name}} is an AI testing platform. This is what happens after hours.</p>
+    <p class="hint" data-clear>Scroll to pass the night</p>
+    <p class="who" data-clear>{{profile.fullName}}, <span class="role">{{profile.role}}</span> in {{profile.city}}.</p>
+  </div>
+  <div class="app" id="app">
+    <h2>Some enterprise app</h2>
+    <div class="field">Work email</div>
+    <div class="field">Reason for existing</div>
+    <div class="actions" id="actions"><button type="button" class="submit" id="submit">Submit</button><div class="ripple" id="ripple"></div></div>
+    <ul class="tests" id="tests"><li>Login flow<b>waiting</b></li><li>Submit the form<b>waiting</b></li><li>Find the moved button<b>waiting</b></li><li>API responses<b>waiting</b></li></ul>
+    <p class="dare">Try hiding the Submit button. Drag it anywhere.</p>
+  </div>
+  <!-- The robot; its drawing is also copied into every .perch. -->
+  <svg class="bot" id="bot" viewBox="0 0 100 110" role="button" tabindex="0" aria-label="Poke the robot"><path d="M50 8v14" stroke="#cfc8ff" stroke-width="5"/><circle cx="50" cy="8" r="7" fill="#ffd27d"/><rect x="12" y="22" width="76" height="58" rx="24" fill="#8b7cff" stroke="#141236" stroke-width="4"/><rect x="22" y="34" width="56" height="30" rx="15" fill="#141236"/><g class="eyes" fill="#7df2c6"><circle cx="38" cy="49" r="7"/><circle cx="62" cy="49" r="7"/></g><rect x="30" y="80" width="40" height="22" rx="10" fill="#6a5ae0" stroke="#141236" stroke-width="4"/></svg>
+  <div class="bubble" id="bubble">Shift starts. Coffee not required.</div>
+  <ul class="nightlog" id="nightlog" aria-label="How the night went"></ul>
+</section>
+
+<section id="commute" data-from="1920" data-to="2130" data-name="Morning commute">
+  <div class="commute-head">
+    <h2 data-clear>The morning commute</h2>
+    <p data-clear>How he got here: one degree, four roles at {{profile.office}}, and three awards picked up on the way.</p>
+  </div>
+  <div class="perch" data-line="All aboard. He studied first. Allegedly."></div>
+  <div class="road">
+    <svg class="scenery" id="scenery" aria-hidden="true"></svg>
+    <div class="world" id="world">
+      <article class="stop here">
+        <div class="board"><time>{{journey.degree.years}}</time><h3>{{journey.degree.titleWithIn}}</h3><p>{{journey.degree.place}}. GPA {{journey.degree.gpa}}/10. Four years of learning that “it works on my machine” is not a grade.</p></div><i class="post"></i>
+      </article>
+      <article class="stop">
+        <div class="board"><time>{{journey.intern.period}}</time><h3>{{journey.intern.title}}</h3><p>Built Node.js and REST features, and learned React, PostgreSQL and Git. Git taught him humility.</p></div><i class="post"></i>
+      </article>
+      <article class="stop">
+        <div class="board"><time>{{journey.trainee.period}}</time><h3>{{journey.trainee.title}}</h3><p>Node.js and PostgreSQL part-numbering modules, throughput up {{impact.throughputGain}}. Slow queries went from {{impact.queryBefore}} to {{impact.queryAfter}} and Jest coverage from {{impact.coverageBefore}} to {{impact.coverageAfter}}. Fixed {{impact.criticalBugsFixed}} critical production bugs in the first {{impact.criticalBugsDays}} days.</p></div><i class="post"></i>
+      </article>
+      <article class="stop">
+        <div class="board"><time>{{journey.consultant.period}}</time><h3>{{journey.consultant.title}}</h3><p>A shared library adopted across {{impact.platforms}} platforms: {{impact.components}} documented components, delivery time down {{impact.deliveryTimeCut}}, UI bugs down {{impact.uiBugsCut}}. Wrote ADRs on React, Angular and Web Components. GitHub Actions with Lighthouse CI cut deploys from {{impact.deployMinutesBefore}} to {{impact.deployMinutesAfter}} minutes. Piloted GitHub Copilot with {{impact.copilotPilotSize}} engineers (boilerplate time down {{impact.boilerplateCut}}), later standardised org-wide.</p>
+          <!-- Each .award adds a flag to the tram. The other stars reuse #award-star. -->
+          <p class="award"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="award-star" d="M12 2l3 7 7 .6-5.3 4.7 1.6 7L12 17.6 5.7 21.3l1.6-7L2 9.6 9 9z"/></svg>{{awards.risingStar.shortName}}, {{awards.risingStar.date}}</p>
+          <p class="award"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#award-star"/></svg>{{awards.persistentPursuit.shortName}}, {{awards.persistentPursuit.date}}</p></div><i class="post"></i>
+      </article>
+      <article class="stop">
+        <div class="board"><time>{{journey.senior.period}}</time><h3>{{journey.senior.title}}</h3><p>Rebuilt the app frame: initial load from {{impact.loadBefore}} to {{impact.loadAfter}}. Led frontend delivery for {{impact.productTeams}} product teams: {{impact.featuresPerQuarter}} features a quarter, under {{impact.regressionRate}} regression, review standards cut production defects {{impact.defectsCut}}. Mentored {{impact.mentored}} engineers (ramp-up from {{impact.rampUpBefore}} to {{impact.rampUpAfter}}). Now building {{projects.automata.name}}.</p>
+          <p class="award"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#award-star"/></svg>{{awards.powerhouse.name}}, {{awards.powerhouse.date}}</p></div><i class="post"></i>
+      </article>
+    </div>
+    <div class="track-line" aria-hidden="true"></div>
+    <svg class="tram" viewBox="0 0 300 150" aria-hidden="true">
+      <g fill="#f2a933" stroke="#141236" stroke-width="3">
+        <g class="flag"><path d="M70 40V6"/><path d="M70 6l30 9-30 9z"/></g>
+        <g class="flag"><path d="M135 40V6"/><path d="M135 6l30 9-30 9z"/></g>
+        <g class="flag"><path d="M200 40V6"/><path d="M200 6l30 9-30 9z"/></g>
+      </g>
+      <rect x="6" y="38" width="288" height="86" rx="30" fill="#5a4ae3" stroke="#141236" stroke-width="5"/>
+      <g fill="#fff6ea"><rect x="28" y="54" width="52" height="34" rx="9"/><rect x="92" y="54" width="52" height="34" rx="9"/><rect x="156" y="54" width="52" height="34" rx="9"/><rect x="220" y="54" width="52" height="34" rx="9"/></g>
+      <g fill="#141236"><circle cx="246" cy="70" r="10"/><path d="M230 88q16-18 32 0z"/></g>
+      <path d="M8 102h284" stroke="#ff8a5c" stroke-width="10"/>
+      <g fill="#141236" stroke="#fff6ea" stroke-width="4"><g class="wheel"><circle cx="66" cy="128" r="17"/><path d="M66 113v30M51 128h30"/></g><g class="wheel"><circle cx="234" cy="128" r="17"/><path d="M234 113v30M219 128h30"/></g></g>
+    </svg>
+  </div>
+</section>
+
+<section class="chapter project" id="tlx" data-from="2160" data-to="2180" data-name="Midday work">
+  <div class="about">
+    <h2 data-clear>Midday. The actual work.</h2>
+    <p class="lead" data-clear>{{projects.tlx.name}}</p>
+    <p data-clear>Enterprise and internal. Angular and Storybook, shipped through Azure Pipelines with semantic-release, behind SonarQube and Black Duck gates. Tables, app frames, tab panels.</p>
+    <p data-clear>Top contributor: {{projects.tlx.commits.mine}} of {{projects.tlx.commits.total}} commits.</p>
+    <div class="commits" id="commits" role="img" aria-label="{{projects.tlx.commits.mine}} of {{projects.tlx.commits.total}} commits are his"></div>
+    <div class="perch" data-line="I’m your guide. Poke the demo. He can’t stop you, he’s at lunch."></div>
+  </div>
+  <div class="demo">
+    <div class="demo-top"><b>Component bench</b><span class="note">Concept sketch with example data, not the real UI</span></div>
+    <div class="bar-row" role="group" aria-label="Component">
+      <button class="chip" data-view="table" aria-pressed="true">Table</button><button class="chip" data-view="tabs" aria-pressed="false">Tab panel</button><button class="chip" data-view="frame" aria-pressed="false">App frame</button>
+      <span class="gap"></span>
+      <button class="chip" data-mod="compact" aria-pressed="false">Compact</button><button class="chip" data-mod="dark" aria-pressed="false">Dark</button>
+    </div>
+    <div class="stage" id="stage"></div>
+    <div class="run-foot"><button class="btn" id="release">Release it</button><span id="version">v2.4.0 (example)</span></div>
+    <ul class="gates" id="gates"><li>Tests</li><li>SonarQube</li><li>Black Duck</li><li>semantic-release</li></ul>
+  </div>
+</section>
+
+<section class="chapter project flip" id="repolens" data-from="2220" data-to="2250" data-name="Midday work">
+  <div class="about">
+    <h2 data-clear>{{projects.repolens.name}}</h2>
+    <p class="lead" data-clear>A personal project: an AI analyzer for GitHub repositories.</p>
+    <p data-clear>Next.js and Express in a Turborepo, a six-stage async pipeline on BullMQ and Redis, dependency and call graphs, and a streaming Gemini chat over WebSocket.</p>
+    <div data-clear>
+      <div class="score"><span>Backend</span><i style="--passed:{{projects.repolens.tests.backendPassed}};--total:{{projects.repolens.tests.backendTotal}}"></i><span>{{projects.repolens.tests.backendPassed}}/{{projects.repolens.tests.backendTotal}}</span></div>
+      <div class="score"><span>End to end</span><i style="--passed:{{projects.repolens.tests.e2ePassed}};--total:{{projects.repolens.tests.e2eTotal}}"></i><span>{{projects.repolens.tests.e2ePassed}}/{{projects.repolens.tests.e2eTotal}}</span></div>
+    </div>
+    <a class="go" href="{{links.repolens}}">Read the {{projects.repolens.name}} code</a>
+    <div class="perch" data-line="{{projects.repolens.tests.e2ePassed}} of {{projects.repolens.tests.e2eTotal}}. The other two are exploring their feelings."></div>
+  </div>
+  <div class="demo lens">
+    <div class="demo-top"><b>Example repository</b><span class="note">Demo with example data</span></div>
+    <div class="bar-row"><button class="btn" id="analyze">Analyze</button><span class="gap"></span><button class="chip" data-graph="0" aria-pressed="true">Dependencies</button><button class="chip" data-graph="1" aria-pressed="false">Call graph</button></div>
+    <div class="pipe" id="pipe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <svg class="graph" id="graph" viewBox="0 0 600 240" role="img" aria-label="Graph of an example repository: web, api, queue, worker, database and model"></svg>
+    <div class="bar-row" role="group" aria-label="Ask the example repository">
+      <button class="chip" data-ask="0">Where does a request go?</button><button class="chip" data-ask="1">Can I delete api?</button><button class="chip" data-ask="2">Who uses the database?</button>
+    </div>
+    <div class="chat"><span class="note">Streaming answer (example)</span><p class="answer" id="answer" aria-live="polite">Pick a question. I’ll read the code so you can say you did.</p></div>
+  </div>
+</section>
+
+<section class="chapter project" id="automata" data-from="2280" data-to="2330" data-name="Midday work">
+  <div class="about">
+    <h2 data-clear>{{projects.automata.name}}</h2>
+    <p class="lead" data-clear>The night shift’s day job: an LLM-driven QA platform powered by OpenAI.</p>
+    <p data-clear>Angular 19, Python and FastAPI, Playwright and Azure DevOps integration, with vision-based self-healing and a human in the loop for MFA and logins.</p>
+    <p data-clear>His part: improvements to its agents, and building its complete API-testing feature.</p>
+    <div class="perch" data-line="This one’s about me. Please hold your applause."></div>
+  </div>
+  <div class="demo">
+    <div class="demo-top"><b>API test run</b><span class="note">Concept with example data, not the real UI</span></div>
+    <ul class="calls" id="calls">
+      <li><span class="method">POST</span><code>/login</code><b>waiting</b></li>
+      <li><span class="method">GET</span><code>/orders</code><b>waiting</b></li>
+      <li><span class="method">POST</span><code>/orders</code><b>waiting</b></li>
+      <li><span class="method">DELETE</span><code>/orders/42</code><b>waiting</b></li>
+    </ul>
+    <div class="human idle" id="human"><span id="humanText">Login wants a one-time code. Robots don’t get texts.</span><button class="btn" id="approve">I’m the human, approve</button></div>
+    <div class="run-foot"><button class="btn" id="run">Run the tests</button><span id="result" aria-live="polite">Nothing run yet.</span></div>
+  </div>
+</section>
+
+<section class="chapter" id="toolbox" data-from="2370" data-to="2400" data-name="Afternoon toolbox">
+  <div class="chapter-head">
+    <div><h2 data-clear>Afternoon. Open the toolbox.</h2><p data-clear>Everything he reaches for between lunch and the last “quick change”.</p></div>
+    <div class="perch" data-line="The client said it’s a tiny change. I brought every tool."></div>
+  </div>
+  <svg class="toolbox-art" id="box" viewBox="0 0 200 120" aria-hidden="true">
+    <g id="lid"><path d="M16 56V42q0-10 10-10h148q10 0 10 10v14z" fill="#ff8a5c" stroke="#141236" stroke-width="5"/><path d="M74 32V20q0-8 8-8h36q8 0 8 8v12" fill="none" stroke="#141236" stroke-width="7"/></g>
+    <rect x="16" y="56" width="168" height="58" rx="10" fill="#e4687a" stroke="#141236" stroke-width="5"/><rect x="88" y="66" width="24" height="18" rx="4" fill="#ffd27d" stroke="#141236" stroke-width="4"/>
+  </svg>
+  <div class="pegboard" id="pegboard">
+    {{#each skills}}
+    <div><h3>{{label}}</h3><ul>{{#each items}}<li>{{this}}</li>{{/each}}</ul></div>
+    {{/each}}
+  </div>
+</section>
+
+<section class="chapter" id="desk" data-from="2430" data-to="2460" data-name="Paperwork">
+  <div class="chapter-head">
+    <div><h2 data-clear>Late afternoon. Paperwork on the desk.</h2><p data-clear>Proof that he reads the manual, four times at least.</p></div>
+    <div class="perch" data-line="Four certificates. None in saying no to “one more feature”."></div>
+  </div>
+  <div class="desk">
+    <svg class="lamp" viewBox="0 0 90 90" aria-hidden="true"><path d="M20 86h34M36 86L22 46l26-24" fill="none" stroke="#141236" stroke-width="6" stroke-linecap="round"/><path d="M40 12l34 8-8 28z" fill="#ff8a5c" stroke="#141236" stroke-width="4"/></svg>
+    <svg class="mug" viewBox="0 0 64 56" aria-hidden="true"><path class="steam" d="M18 4q-8 8 0 16M34 2q-8 9 0 18" fill="none" stroke="#141236" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M6 22h42v24q0 8-8 8H14q-8 0-8-8z" fill="#fff6ea" stroke="#141236" stroke-width="4"/><path d="M48 28q14-1 12 9t-13 9" fill="none" stroke="#141236" stroke-width="4"/></svg>
+    {{#with certifications}}
+    <article class="paper react" style="--r:-4deg"><h3>{{react.title}}</h3><p>{{react.issuer}}, {{react.date}}</p><span class="stamp">Earned</span></article>
+    <article class="paper arch" style="--r:2.5deg"><h3>{{architecture.title}}</h3><p>{{architecture.issuer}}, {{architecture.date}}</p><span class="stamp">Earned</span></article>
+    <article class="paper css" style="--r:-2deg"><h3>{{css.title}}</h3><p>{{css.issuer}}, {{css.date}}</p><span class="stamp">Earned</span></article>
+    <article class="paper azure" style="--r:5deg"><h3>{{azure.title}}</h3><p>{{azure.date}}</p><span class="stamp">Earned</span></article>
+    {{/with}}
+  </div>
+</section>
+
+<section class="chapter" id="contact" data-from="2510" data-to="2520" data-name="Clocking off">
+  <div>
+    <h2 data-clear>18:00.<br>He clocks off.</h2>
+    <p class="lead" data-clear>Leave something for the night shift. Or hire the person who hired the robots.</p>
+    <div class="links">
+      <a href="{{links.email}}">{{profile.email}}</a>
+      <a href="{{links.resume}}">Open résumé</a>
+      <a href="{{links.github}}">GitHub</a>
+      <a href="{{links.linkedin}}">LinkedIn</a>
+    </div>
+  </div>
+  <div class="side">
+    <svg class="laptop" viewBox="0 0 220 130" aria-hidden="true"><g id="screen"><rect x="35" y="8" width="150" height="100" rx="10" fill="#141236" stroke="#fff6ea" stroke-width="5"/><path d="M58 38h60M58 54h90M58 70h44" stroke="#7df2c6" stroke-width="6" stroke-linecap="round"/></g><path d="M8 108h204l-10 14H18z" fill="#fff6ea"/></svg>
+    <form class="memo" id="memo">
+      <label for="task">A note for the night shift</label>
+      <textarea id="task" placeholder="Our button keeps moving. Please help."></textarea>
+      <button class="btn" type="submit">Open it as an email</button>
+    </form>
+  </div>
+  <div class="end">
+    <div class="perch" data-line="Clocking in again. He goes home. I don’t. Classic."></div>
+    <button class="again" id="again">Start the night again</button>
+  </div>
+</section>
+</main>
+
+<script type="module" src="/src/stories/night/main.ts"></script>
+</body>
+</html>

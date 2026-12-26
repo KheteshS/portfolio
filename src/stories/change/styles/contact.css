@@ -1,0 +1,112 @@
+/* Finale: the reply composer, contact links and sign-off. */
+.finale {
+  min-height: 100vh;
+}
+
+.finale .wrap {
+  max-width: 900px;
+}
+
+.composer {
+  margin-top: 34px;
+  padding: clamp(16px, 3vw, 30px);
+  border-radius: 34px;
+  background: #fff;
+  box-shadow: 0 44px 80px -44px rgba(43, 13, 51, 0.55);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.chips button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid var(--grape);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--grape);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.chips button:hover {
+  background: var(--grape);
+  color: #fff;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 130px;
+  resize: vertical;
+  padding: 16px 18px;
+  border: 2px solid #cdb9d4;
+  border-radius: 20px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.sendrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.sendrow p {
+  font-size: 15px;
+  font-weight: 600;
+  color: #6b4a75;
+}
+
+.send {
+  flex: none;
+  min-height: 56px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 40px;
+  border-radius: 99px;
+  background: var(--grape);
+  color: #fff;
+  font: 900 22px var(--display);
+  text-decoration: none;
+}
+
+#afterSend {
+  margin-top: 18px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 34px;
+  list-style: none;
+}
+
+.links a {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 24px;
+  border-radius: 99px;
+  border: 2px solid var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.links li:first-child a {
+  background: var(--ink);
+  color: #fff;
+}
+
+.sign {
+  margin-top: 30px;
+  font-weight: 600;
+  max-width: 52ch;
+}

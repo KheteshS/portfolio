@@ -1,0 +1,49 @@
+/* Certificates: frames scaled so that each one holds the next in its middle row. */
+#certs {
+  color: var(--ink);
+}
+
+.certhead {
+  display: none;
+}
+
+.frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  display: grid;
+  grid-template-rows: 27.3% 45.4% 27.3%;
+  padding: 0 clamp(16px, 3vw, 40px);
+  text-align: center;
+  border-radius: 18px;
+}
+
+.frame > div {
+  display: grid;
+  align-content: center;
+  min-height: 0;
+}
+
+.frame h3 {
+  font-size: clamp(19px, 2.6vw, 36px);
+  line-height: 1.14;
+}
+
+.frame div p {
+  margin-top: 6px;
+  font-weight: 700;
+}
+
+.frame > p {
+  grid-row: 3;
+  align-self: center;
+  font: 500 clamp(15px, 1.4vw, 19px) / 1.5 var(--display);
+}
+
+.frame > svg {
+  grid-row: 2;
+  place-self: center;
+  width: min(240px, 60%);
+  max-height: 100%;
+}

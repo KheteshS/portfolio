@@ -1,0 +1,110 @@
+/* Reduced motion: the same story as an ordinary page. */
+.calm #stage {
+  height: auto;
+  overflow: visible;
+}
+
+.calm .scene,
+.calm .cap,
+.calm .caps,
+.calm .stop,
+.calm .inner,
+.calm .links {
+  position: static;
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+.calm .scene {
+  overflow: visible;
+  padding: 64px var(--pad);
+}
+
+.calm .cap {
+  margin-bottom: 28px;
+}
+
+.calm #stars,
+.calm .level,
+.calm .hint,
+.calm #world,
+.calm #ruler,
+.calm #avatar,
+.calm #lines,
+.calm #scale,
+.calm .map {
+  display: none;
+}
+
+.calm #zoom .level:first-of-type,
+.calm #finale .level:first-of-type {
+  display: grid;
+  position: static;
+  justify-items: start;
+}
+
+.calm #tlx {
+  background: var(--mint);
+}
+
+.calm #repo {
+  background: var(--coral);
+}
+
+.calm #auto {
+  background: var(--mist);
+}
+
+.calm .stop {
+  padding: 28px 0;
+  border-bottom: 3px solid var(--ink);
+}
+
+.calm .constellation {
+  margin-top: 28px;
+}
+
+.calm .cname {
+  position: static;
+  text-align: left;
+  font-size: 22px;
+}
+
+.calm .constellation ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 8px;
+}
+
+.calm .constellation li {
+  position: static;
+}
+
+.calm #certs {
+  display: grid;
+  gap: 14px;
+}
+
+.calm .certhead {
+  display: block;
+  color: var(--mist);
+}
+
+.calm .frame {
+  position: static;
+  display: block;
+  padding: 24px;
+  text-align: left;
+}
+
+.calm .frame > p {
+  margin-top: 12px;
+}
+
+.calm .links {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 40px;
+}

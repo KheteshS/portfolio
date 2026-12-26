@@ -1,0 +1,174 @@
+/* The tiny app on the right of the hero, and the layers that split out from under it. */
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  perspective: 1400px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.rig {
+  position: relative;
+  width: min(660px, 100%);
+  height: min(460px, 54vh);
+  transform-style: preserve-3d;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+}
+
+.ui {
+  background: var(--white);
+  box-shadow: 0 40px 80px -40px rgba(43, 13, 51, 0.55);
+  padding: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.under {
+  border: 3px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px 26px;
+  font: 900 30px/1.1 var(--display);
+  opacity: 0;
+}
+
+.under span {
+  font: 700 18px/1.4 var(--body);
+}
+
+.tag {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  max-width: 62%;
+  padding: 9px 16px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  font-size: 17px;
+  opacity: 0;
+}
+
+.api {
+  background: var(--orange);
+}
+
+.data {
+  background: var(--lime);
+}
+
+.ship {
+  background: var(--grape);
+  color: #fff;
+}
+
+/* What the app grows, one client request at a time. */
+.logo {
+  align-self: flex-start;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--orange);
+  color: #fff;
+  font: 900 18px var(--display);
+  transform-origin: 0 0;
+  position: relative;
+  z-index: 3;
+  white-space: nowrap;
+}
+
+.wire {
+  height: 18px;
+  border-radius: 9px;
+  background: #efe6f2;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tabs span {
+  padding: 8px 16px;
+  border-radius: 99px;
+  background: #efe6f2;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.tabs span:first-child {
+  background: var(--ink);
+  color: #fff;
+}
+
+.table div {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee3f0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.table b {
+  color: var(--grape);
+}
+
+.speed {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.speed strong {
+  font: 900 46px var(--display);
+  font-variant-numeric: tabular-nums;
+  min-width: 150px;
+}
+
+.speed i {
+  flex: 1;
+  height: 14px;
+  border-radius: 7px;
+  background: #efe6f2;
+  overflow: hidden;
+}
+
+/* --load is the share of the slowest load time, set by tiny-app.ts. */
+.speed i::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--grape);
+  transform: scaleX(var(--load, 1));
+  transform-origin: left;
+}
+
+.tests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tests span {
+  padding: 8px 14px;
+  border-radius: 99px;
+  background: var(--lime);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+[data-need] {
+  display: none;
+}

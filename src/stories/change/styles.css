@@ -1,0 +1,17 @@
+@import "../../shared/base.css";
+
+/* “Just one small change”. Order matters: later files win ties, so
+   responsive.css and reduced-motion.css stay last. */
+@import "./styles/theme.css";
+@import "./styles/chat.css";
+@import "./styles/rig.css";
+@import "./styles/playground.css";
+@import "./styles/chapters.css";
+@import "./styles/projects.css";
+@import "./styles/previews.css";
+@import "./styles/journey.css";
+@import "./styles/skills.css";
+@import "./styles/certs.css";
+@import "./styles/contact.css";
+@import "./styles/responsive.css";
+@import "./styles/reduced-motion.css";

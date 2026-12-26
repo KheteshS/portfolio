@@ -1,0 +1,128 @@
+/* Layout shared by the three project chapters: story on one side, demo on the other */
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+
+.project.flip .about {
+  order: 2;
+}
+
+.about > p {
+  margin-top: 14px;
+  max-width: 48ch;
+}
+
+.about .lead {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.about .perch {
+  margin-top: 22px;
+}
+
+.about .go {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 18px;
+  padding: 0 24px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--cream);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Demo card and its controls */
+.demo {
+  border-radius: 22px;
+  padding: 22px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 40px 80px -46px #000;
+  font-size: 16px;
+  min-width: 0;
+}
+
+.note {
+  font-size: 14px;
+  color: #625b85;
+}
+
+.demo-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.demo-top b {
+  font: 800 22px var(--display);
+}
+
+.btn {
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 2px solid var(--violet);
+  background: var(--violet);
+  color: #fff;
+  font-weight: 700;
+}
+
+.chip {
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: 2px solid #cfc8ee;
+  background: transparent;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--cream);
+}
+
+.bar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.bar-row .gap {
+  flex: 1;
+}
+
+.run-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+  }
+
+  .project.flip .about {
+    order: 0;
+  }
+
+  .demo {
+    padding: 16px;
+  }
+}

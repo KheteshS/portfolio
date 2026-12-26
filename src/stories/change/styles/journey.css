@@ -1,0 +1,116 @@
+/* The journey: a pinned year counter beside a chat history. */
+#journey {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 600px);
+  gap: 56px;
+  padding-top: 56px;
+  padding-bottom: 36px;
+}
+
+.jleft {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.year {
+  font: 900 clamp(96px, 13vw, 210px)/0.85 var(--display);
+  font-stretch: 75%;
+  color: var(--lime);
+  white-space: nowrap;
+}
+
+.jleft p {
+  font-weight: 700;
+  font-size: 22px;
+  color: #e4cdea;
+  margin-top: 14px;
+}
+
+.window {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 32px;
+  background: #45174f;
+  padding: 0 20px 20px;
+}
+
+.window > p {
+  padding: 16px 0 12px;
+  text-align: center;
+  font-weight: 700;
+  border-bottom: 1px solid #6d3b78;
+}
+
+.jlog {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 60px);
+  mask-image: linear-gradient(transparent, #000 60px);
+}
+
+.jlog .msg {
+  max-width: 90%;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.jlog .msg strong {
+  display: block;
+  font-size: 18px;
+  line-height: 1.25;
+  margin-bottom: 3px;
+}
+
+.day {
+  align-self: center;
+  flex: none;
+  padding: 3px 14px;
+  border-radius: 99px;
+  background: #6d3b78;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* Awards arrive as reactions stuck onto the message above. */
+.react {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -20px 14px 0 0;
+  padding: 7px 14px 7px 10px;
+  border-radius: 99px;
+  border: 3px solid #45174f;
+  background: var(--orange);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.react.pinkr {
+  background: var(--pink);
+}
+
+.react.liner {
+  background: #fff;
+}
+
+.react svg {
+  width: 22px;
+  height: 22px;
+  fill: var(--ink);
+}

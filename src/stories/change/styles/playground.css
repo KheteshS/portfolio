@@ -1,0 +1,115 @@
+/* “You be the client”: the request buttons and what they do to the app. */
+.requests {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  right: 180px;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.requests b {
+  margin-right: 4px;
+}
+
+.requests button {
+  min-height: 40px;
+  padding: 0 15px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #fff;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.requests button:hover {
+  background: var(--lime);
+}
+
+.requests button:active {
+  transform: translateY(2px);
+}
+
+.requests .one {
+  display: none;
+}
+
+.split .requests {
+  display: none;
+}
+
+.ui.dark {
+  background: #17121f;
+  color: #f3eefa;
+}
+
+.ui.dark .wire,
+.ui.dark .tabs span,
+.ui.dark .speed i {
+  background: #3a2f48;
+}
+
+.ui.dark .tabs span:first-child {
+  background: #fff;
+  color: #17121f;
+}
+
+.ui.dark .table div {
+  border-color: #3a2f48;
+}
+
+.ui.dark .table b {
+  color: var(--lime);
+}
+
+.ui.dark .tests span {
+  color: var(--ink);
+}
+
+.ui.comic,
+.ui.comic * {
+  font-family: "Comic Sans MS", "Comic Neue", cursive !important;
+}
+
+.sticker {
+  position: absolute;
+  z-index: 4;
+  right: 18px;
+  top: 18px;
+  padding: 9px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 700;
+  rotate: 8deg;
+}
+
+@media (max-width: 900px) {
+  .requests {
+    left: auto;
+    right: 10px;
+    top: 10px;
+    bottom: auto;
+  }
+
+  .requests b,
+  .requests [data-req] {
+    display: none;
+  }
+
+  .requests .one {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .sticker {
+    top: auto;
+    bottom: 12px;
+    right: 12px;
+  }
+}

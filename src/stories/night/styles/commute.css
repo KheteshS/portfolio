@@ -1,0 +1,285 @@
+/* Chapter layout */
+#commute {
+  height: 100vh;
+  min-height: 640px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 88px 0 0;
+}
+
+.commute-head {
+  padding: 0 var(--pad);
+}
+
+.commute-head h2 {
+  max-width: none;
+}
+
+.commute-head p {
+  margin-top: 8px;
+  max-width: 56ch;
+}
+
+#commute > .perch {
+  position: absolute;
+  right: var(--pad);
+  top: 92px;
+  width: 390px;
+}
+
+/* The stops that roll past */
+.road {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.world {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: calc(100% - 168px);
+  padding-left: calc(50vw - 310px); /* half a stop, so the first one is centred */
+  width: max-content;
+}
+
+.stop {
+  width: 620px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.board {
+  width: 560px;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 18px;
+  border-top: 8px solid var(--violet);
+  padding: 18px 24px 20px;
+  font-size: 17px;
+  line-height: 1.45;
+  box-shadow: 0 26px 50px -30px #000;
+  transition: transform 0.4s, opacity 0.4s;
+  transform-origin: bottom;
+  opacity: 0.7;
+  transform: scale(0.93);
+}
+
+.stop.here .board {
+  opacity: 1;
+  transform: none;
+}
+
+.board time {
+  display: block;
+  font: 800 22px var(--display);
+  color: var(--violet);
+}
+
+.board h3 {
+  margin: 2px 0 8px;
+}
+
+.award {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+.award svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  fill: #f2a933;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.post {
+  width: 8px;
+  height: 22px;
+  background: var(--ink);
+}
+
+/* City, track and tram */
+.scenery {
+  position: absolute;
+  left: 0;
+  bottom: 22px;
+  height: 130px;
+  fill: var(--hill);
+  opacity: 0.45;
+}
+
+.track-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  height: 10px;
+  border-top: 4px solid var(--ink);
+  background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 26px);
+}
+
+.tram {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 14px;
+  width: 300px;
+  margin-left: -150px;
+}
+
+.flag {
+  transform-box: fill-box;
+  transform-origin: bottom left;
+  transform: scale(0);
+  transition: transform 0.45s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.flag.on {
+  transform: scale(1);
+}
+
+/* Reduced motion: the stops stack into a plain list. */
+.calm #commute {
+  height: auto;
+  padding-bottom: 40px;
+}
+
+.calm #commute > .perch {
+  position: static;
+  margin: 12px var(--pad);
+}
+
+.calm .road {
+  flex: none;
+}
+
+.calm .world {
+  flex-direction: column;
+  width: auto;
+  height: auto;
+  padding: 10px var(--pad) 0;
+  gap: 22px;
+}
+
+.calm .stop {
+  width: auto;
+  align-items: stretch;
+}
+
+.calm .board {
+  width: auto;
+  max-width: 700px;
+  opacity: 1;
+  transform: none;
+}
+
+.calm .post,
+.calm .tram,
+.calm .scenery,
+.calm .track-line {
+  display: none;
+}
+
+/* Short desktop screens */
+@media (min-width: 901px) and (max-height: 780px) {
+  .board {
+    font-size: 15px;
+    padding: 12px 20px 14px;
+  }
+
+  .board h3 {
+    font-size: 23px;
+  }
+
+  .award {
+    margin-top: 6px;
+  }
+
+  .world {
+    height: calc(100% - 126px);
+  }
+
+  .tram {
+    width: 220px;
+    margin-left: -110px;
+  }
+}
+
+/* Phones: one stop per screen width */
+@media (max-width: 900px) {
+  #commute {
+    padding: 74px 0 0;
+  }
+
+  .commute-head h2 {
+    font-size: 32px;
+  }
+
+  .commute-head p {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  #commute > .perch {
+    position: static;
+    order: 3;
+    width: auto;
+    padding: 0 16px;
+    margin-bottom: 8px;
+  }
+
+  .world {
+    padding-left: 0;
+    height: calc(100% - 92px);
+  }
+
+  .stop {
+    width: 100vw;
+  }
+
+  .board {
+    width: calc(100vw - 28px);
+    font-size: 15px;
+    line-height: 1.4;
+    padding: 12px 16px 14px;
+  }
+
+  .board h3 {
+    font-size: 22px;
+    margin-bottom: 5px;
+  }
+
+  .board time {
+    font-size: 18px;
+  }
+
+  .award {
+    margin-top: 6px;
+  }
+
+  .award svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .post {
+    height: 10px;
+  }
+
+  .tram {
+    width: 164px;
+    margin-left: -82px;
+  }
+
+  .scenery {
+    height: 80px;
+  }
+}

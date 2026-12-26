@@ -1,0 +1,115 @@
+/* Heading row with the robot beside it (also used by the certificates chapter) */
+.chapter-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px 40px;
+}
+
+.chapter-head h2 {
+  max-width: none;
+}
+
+.chapter-head p {
+  margin-top: 10px;
+  max-width: 52ch;
+}
+
+.chapter-head .perch {
+  max-width: 420px;
+}
+
+/* Toolbox and pegboard; --tilt is set per tag by toolbox.ts */
+.toolbox-art {
+  display: block;
+  width: 190px;
+  margin: 40px auto -14px;
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+}
+
+.pegboard {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 26px;
+  padding: 30px 28px 34px;
+  border-radius: 22px;
+  color: var(--cream);
+  background: radial-gradient(circle, #0b0a24 3px, transparent 4px) 0 0 / 34px 34px, #2a2467;
+  box-shadow: 0 40px 80px -46px #000;
+}
+
+.pegboard h3 {
+  font-size: 24px;
+  display: inline-block;
+  background: #2a2467;
+  padding: 2px 6px;
+}
+
+.pegboard ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 18px 10px;
+  margin-top: 20px;
+  list-style: none;
+}
+
+.pegboard li {
+  position: relative;
+  padding: 7px 13px;
+  border-radius: 4px 4px 14px 14px;
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
+  rotate: var(--tilt, 0deg);
+}
+
+/* The peg each tag hangs from */
+.pegboard li::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -9px;
+  width: 3px;
+  height: 12px;
+  margin-left: -1px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+.pegboard div:nth-child(2) li {
+  background: var(--gold);
+  border-radius: 14px;
+}
+
+.pegboard div:nth-child(3) li {
+  background: var(--sunset);
+  border-radius: 4px;
+}
+
+.pegboard div:nth-child(4) li {
+  background: #cfc8ff;
+  border-radius: 99px;
+}
+
+@media (max-width: 900px) {
+  .pegboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 14px;
+    padding: 28px 14px;
+  }
+
+  .pegboard h3 {
+    font-size: 19px;
+  }
+
+  .pegboard li {
+    font-size: 14px;
+    padding: 6px 9px;
+  }
+}

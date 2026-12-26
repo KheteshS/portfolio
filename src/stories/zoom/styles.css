@@ -1,0 +1,13 @@
+@import "../../shared/base.css";
+
+/* Order matters: responsive and calm rules override the chapter rules above them. */
+@import "./styles/page.css";
+@import "./styles/opening.css";
+@import "./styles/space.css";
+@import "./styles/planets.css";
+@import "./styles/years.css";
+@import "./styles/sky.css";
+@import "./styles/certificates.css";
+@import "./styles/finale.css";
+@import "./styles/responsive.css";
+@import "./styles/calm.css";
