@@ -1,6 +1,6 @@
-/** The three ways of telling the portfolio, and the lines the shared extras use for each. */
+/** The ways of telling the portfolio, and the lines the shared extras use for each. */
 
-export type StoryId = "change" | "zoom" | "night";
+export type StoryId = "change" | "zoom" | "night" | "studio";
 
 export interface Story {
   href: string;
@@ -17,7 +17,7 @@ export interface Story {
 
 export const stories: Record<StoryId, Story> = {
   change: {
-    href: "/",
+    href: "/change/",
     title: "Just one small change",
     pitch: "A client keeps texting. You’ve met this client.",
     away: "Seen. Not replied.",
@@ -39,6 +39,14 @@ export const stories: Record<StoryId, Story> = {
     away: "The robot saw you leave.",
     idle: "You’ve gone quiet. The robot assumes you’re testing its patience.",
     end: "That was the robot’s version. It has been awake all night.",
+  },
+  studio: {
+    href: "/studio/",
+    title: "The studio",
+    pitch: "A tiny 3D room, a tiny 3D him. Poke the lamp.",
+    away: "The lamp is still on.",
+    idle: "Still there? The tiny developer is pretending to type.",
+    end: "That was the tiny developer’s version. He types faster in 3D.",
   },
 };
 

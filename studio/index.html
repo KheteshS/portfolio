@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Khetesh Singh - Full-stack Web Developer</title>
+    <meta
+      name="description"
+      content="Khetesh Singh is a full-stack web developer in Bengaluru building fast enterprise web apps, component libraries and AI testing agents."
+    />
+    <meta property="og:title" content="Khetesh Singh - Full-stack Web Developer" />
+    <meta property="og:description" content="A tiny 3D studio with a full-stack web developer in it." />
+    <meta property="og:type" content="website" />
+
+    <link rel="preload" href="/fonts/urbanist-400.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="/fonts/urbanist-700.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="/fonts/urbanist-900.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="/fonts/pro-font-windows-400.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="/fonts/pro-font-windows-700.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+
+    <link rel="icon" href="/favicon.svg" />
+    <meta name="theme-color" content="#dfd1bc" />
+    <!-- Apply a saved dark theme before first paint, so the page never flashes light. -->
+    <script>
+      try {
+        if (localStorage.getItem("portfolio-theme") === "dark") document.documentElement.dataset.theme = "dark";
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="is-loading">
+    <!--
+      Built on the portfolio by David Heckhoff (https://david-hckh.com), used under the licence in
+      NOTICE.md. Keep this credit.
+    -->
+    <svg style="display: none" viewBox="0 0 56 61" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <text
+          id="logo-path"
+          x="28"
+          y="44"
+          text-anchor="middle"
+          font-family="Urbanist, sans-serif"
+          font-weight="900"
+          font-size="38"
+        >
+          KS
+        </text>
+      </defs>
+    </svg>
+    <div id="app"></div>
+    <div class="preloader"></div>
+    <script type="module" src="/src/stories/studio/main.ts"></script>
+  </body>
+</html>

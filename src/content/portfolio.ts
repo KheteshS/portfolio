@@ -16,7 +16,7 @@ export const content = {
   profile: {
     name: "Khetesh Singh",
     fullName: "Khetesh Singh Rajpurohit",
-    role: "Full-stack developer",
+    role: "Full-stack web developer",
     city: "Bengaluru, India",
     email,
     employer: "Daimler Truck",

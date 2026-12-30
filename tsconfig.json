@@ -20,5 +20,5 @@
     // GSAP ships "draggable.d.ts" but is imported as "gsap/Draggable"; point TypeScript at the real file name.
     "paths": { "gsap/Draggable": ["./node_modules/gsap/types/draggable.d.ts"] }
   },
-  "include": ["src", "vite.config.ts"]
+  "include": ["src", "src/**/*.vue", "vite.config.ts"]
 }

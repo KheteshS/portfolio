@@ -41,7 +41,7 @@ export const mountSwitcher = (current: StoryId) => {
   }
   const progress =
     count === storyIds.length
-      ? "All three heard. You’re more thorough than our test suite."
+      ? `All ${storyIds.length} heard. You’re more thorough than our test suite.`
       : `${count} of ${storyIds.length} heard. Completionists welcome.`;
   menu.append(make("p", "", progress));
 

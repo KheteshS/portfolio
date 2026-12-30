@@ -2,6 +2,7 @@
 html[data-story="change"] { --x-ink: #2b0d33; --x-paper: #fff; --x-accent: #5b2be0; --x-pop: #c9f95a; --x-bottom: 18px; }
 html[data-story="zoom"] { --x-ink: #062024; --x-paper: #eef8f5; --x-accent: #0d444b; --x-pop: #ffd166; --x-bottom: 62px; }
 html[data-story="night"] { --x-ink: #141236; --x-paper: #fff6ea; --x-accent: #4a2d86; --x-pop: #ffd27d; --x-bottom: 18px; }
+html[data-story="studio"] { --x-ink: #2a2620; --x-paper: #fff8ef; --x-accent: #ff7b00; --x-pop: #ffd27d; --x-bottom: 18px; }
 
 .x-switch {
   position: fixed;

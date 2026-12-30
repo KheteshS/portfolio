@@ -43,6 +43,29 @@ comment naming what it does and which markup it drives.
 - **night**: a chapter returns `animate`, `settle` (reduced motion) and `watch`
   hooks (`common.ts`), which `main.ts` runs in page order. `sky.ts` turns scroll
   position into time of day.
+- **studio**: a Vue 3 + Three.js single-page app derived from David Heckhoff's open-source
+  portfolio (see `NOTICE.md`; its credit in the footer must stay). It is the one story that
+  is not plain HTML. `src/stories/studio/` keeps the original layout: `three/` is the scene
+  (room, avatar, hologram, contact, shaders), `animations/` is the scroll timeline,
+  `features/home` and `features/projects` are the pages, `content/` holds the project data
+  and `i18n/` the copy. It is served under `/studio/`; `composables/useRouteObserver.ts`
+  strips that base, and `vite.config.ts` rewrites `/studio/project/*` to the page. Audio is
+  switched off (`utils/features.ts`) and no sound files are shipped. Light/dark theme lives in
+  `composables/useTheme.ts`: it sets `html[data-theme]` (CSS palette in `colors.scss`) and
+  tweens `three/common/colors.ts`, which tints the baked room, contact scene and avatar and
+  recolours the background and shadow planes. Toggling plays a circular reveal from the button
+  (View Transitions API, with a plain fade as fallback and under reduced motion); the 3D mix
+  is set instantly in that case because the browser snapshots the page right after the change.
+  The social buttons (mail, GitHub, LinkedIn, résumé) come from `content/social.ts`, which
+  reads the URLs from `src/content/portfolio.ts`; add an icon in `components/icons/` and
+  register it in `components/Social.vue` to add a button. The loading screen is a plain cover
+  (`assets/styles/preloader.scss`) that fades once `composables/usePreloader.ts` sees every
+  asset loaded. The studio is excluded from `eslint` and is type-checked with `vue-tsc`.
+
+## Addresses
+
+`/` only redirects to `/studio/` (the default story). "Just one small change" lives at
+`/change/`, so each story has its own folder: `change/`, `zoom/`, `night/`, `studio/`.
 
 ## Rules that are easy to break
 
@@ -60,7 +83,8 @@ comment naming what it does and which markup it drives.
 ## Adding a story
 
 1. Create `<name>/index.html` and `src/stories/<name>/` with `styles.css`
-   (importing `../../shared/base.css`) and `main.ts`.
+   (importing `../../shared/base.css`) and `main.ts`. (`index.html` at the root is only the
+   redirect to the default story.)
 2. Call `mountExtras("<name>")` in `main.ts`.
 3. Add it to `src/shared/extras/stories.ts`, the colour block at the top of
    `extras.css`, and `rollupOptions.input` in `vite.config.ts`.

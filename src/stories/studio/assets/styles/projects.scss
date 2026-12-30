@@ -1,0 +1,62 @@
+/* One colour theme per project page, applied through the `.project-<slug>` class. */
+.project-tlx {
+  --color-text-400: rgb(20, 29, 37);
+  --color-text-300: rgb(72, 85, 97);
+
+  --color-accent-400: #3b6cf6;
+  --color-accent-text-400: white;
+
+  --color-hover: rgb(20, 29, 37);
+
+  --color-grayscale-500: rgb(214, 224, 244);
+  --color-grayscale-400: rgb(214, 224, 244);
+
+  --color-background-400: rgb(236, 242, 253);
+  --color-background-300: white;
+}
+
+/* TLX is the one light project page, so it gets a dark twin. */
+html[data-theme="dark"] .project-tlx {
+  --color-text-400: #eef2ff;
+  --color-text-300: #aab6d6;
+
+  --color-hover: #0a1020;
+
+  --color-grayscale-500: #2a3a66;
+  --color-grayscale-400: #2a3a66;
+
+  --color-background-400: #1d2a4d;
+  --color-background-300: #131d38;
+}
+
+.project-repolens {
+  --color-text-400: rgb(255, 255, 255);
+  --color-text-300: rgb(160, 178, 202);
+
+  --color-accent-400: #ff9d3a;
+  --color-accent-text-400: #1d1206;
+
+  --color-hover: #060c16;
+
+  --color-grayscale-500: #1c3250;
+  --color-grayscale-400: #1c3250;
+
+  --color-background-400: #14263d;
+  --color-background-300: #0d1a2c;
+}
+
+.project-automata {
+  --color-text-400: rgb(255, 255, 255);
+  --color-text-300: rgb(214, 200, 250);
+
+  --color-accent-400: #ffd86b;
+  --color-accent-text-400: #2a1b66;
+
+  --color-hover: #1d1048;
+
+  --color-grayscale-500: #5a35c2;
+  --color-grayscale-400: #5a35c2;
+
+  --color-background-400: #5a35c2;
+  --color-background-300: #4527a0;
+}
